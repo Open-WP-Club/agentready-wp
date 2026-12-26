@@ -48,7 +48,7 @@
 				<tbody>
 					<?php foreach ( $cat_checks as $check ) : ?>
 						<tr class="ar-check-row ar-check--<?php echo esc_attr( $check['status'] ); ?>">
-							<td class="ar-col-status"><?php echo AgentReady_Admin::status_badge( $check['status'] ); ?></td>
+							<td class="ar-col-status"><?php echo wp_kses( AgentReady_Admin::status_badge( $check['status'] ), [ 'span' => [ 'class' => true ] ] ); ?></td>
 							<td class="ar-col-check"><strong><?php echo esc_html( $check['label'] ); ?></strong></td>
 							<td class="ar-col-detail">
 								<span class="ar-check-desc"><?php echo esc_html( $check['description'] ); ?></span>
@@ -62,7 +62,7 @@
 										<?php elseif ( $check['fix_type'] === 'plugin' && ! empty( $check['plugin_links'] ) ) : ?>
 											<?php echo esc_html( $check['fix'] ); ?>&nbsp;
 											<?php foreach ( $check['plugin_links'] as $pl ) : ?>
-												<?php echo AgentReady_Admin::plugin_install_link( $pl ); ?>&nbsp;
+												<?php echo wp_kses( AgentReady_Admin::plugin_install_link( $pl ), [ 'a' => [ 'href' => true ] ] ); ?>&nbsp;
 											<?php endforeach; ?>
 										<?php else : ?>
 											<span class="ar-fix-info"><?php echo esc_html( $check['fix'] ); ?></span>

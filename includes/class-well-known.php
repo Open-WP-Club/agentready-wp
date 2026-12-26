@@ -60,7 +60,9 @@ class AgentReady_Well_Known {
 			}
 			header( 'Content-Type: ' . $ep['ct'] . '; charset=utf-8' );
 			header( 'Cache-Control: public, max-age=3600' );
-			echo $content;
+			// Re-encode the stored JSON (validated on save) so only well-formed
+			// JSON is served, whatever was saved in the option.
+			echo wp_json_encode( json_decode( $content ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			exit;
 		}
 	}

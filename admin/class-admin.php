@@ -94,7 +94,7 @@ class AgentReady_Admin {
 		check_admin_referer( 'agentready_scan' );
 		if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Unauthorized' );
 		AgentReady_Scanner::run( true );
-		wp_redirect( admin_url( 'admin.php?page=agentready&scanned=1' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=agentready&scanned=1' ) );
 		exit;
 	}
 
@@ -110,7 +110,7 @@ class AgentReady_Admin {
 			'agentready_a2a_card'        => 'agentready-a2a',
 		];
 		$page = $page_map[ $id ] ?? 'agentready';
-		wp_redirect( admin_url( 'admin.php?page=' . $page . ( $ok ? '&saved=1' : '&error=invalid_json' ) ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $page . ( $ok ? '&saved=1' : '&error=invalid_json' ) ) );
 		exit;
 	}
 
@@ -125,7 +125,7 @@ class AgentReady_Admin {
 			'agentready_a2a_card'        => 'agentready-a2a',
 		];
 		$page = $page_map[ $id ] ?? 'agentready';
-		wp_redirect( admin_url( 'admin.php?page=' . $page . '&deleted=1' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $page . '&deleted=1' ) );
 		exit;
 	}
 
@@ -135,7 +135,7 @@ class AgentReady_Admin {
 		$additions = wp_unslash( $_POST['robots_additions'] ?? '' );
 		update_option( 'agentready_robots_additions', sanitize_textarea_field( $additions ), false );
 		delete_transient( AgentReady_Scanner::CACHE_KEY );
-		wp_redirect( admin_url( 'admin.php?page=agentready-robots&saved=1' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=agentready-robots&saved=1' ) );
 		exit;
 	}
 
