@@ -10,7 +10,6 @@ class AgentReady_Admin {
 		add_action( 'admin_post_agentready_save_endpoint', [ __CLASS__, 'handle_save_endpoint' ] );
 		add_action( 'admin_post_agentready_delete_endpoint', [ __CLASS__, 'handle_delete_endpoint' ] );
 		add_action( 'admin_post_agentready_save_robots_additions', [ __CLASS__, 'handle_save_robots' ] );
-		add_filter( 'robots_txt', [ __CLASS__, 'filter_robots_txt' ], 20, 2 );
 	}
 
 	public static function register_menus(): void {
