@@ -8,6 +8,10 @@
  * Author:      Open WP Club
  * License:     GPL-2.0-or-later
  * Text Domain: agentready
+ * Author URI: https://openwpclub.com/
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires at least: 6.8
+ * Requires PHP: 8.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

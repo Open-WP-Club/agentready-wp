@@ -69,8 +69,8 @@ Scan your WordPress site for AI agent readiness and publish the discovery files 
 
 ## Requirements
 
-- WordPress 6.4 or higher
-- PHP 8.1 or higher
+- WordPress 6.8 or higher
+- PHP 8.2 or higher
 
 ## Installation
 
