@@ -76,4 +76,21 @@
 			</table>
 		</div>
 	<?php endforeach; ?>
+
+	<div class="ar-sidebar-box">
+		<h3><?php esc_html_e( 'Uninstall', 'agentready' ); ?></h3>
+		<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'agentready' ); ?></p></div>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="agentready_save_keep_data">
+			<?php wp_nonce_field( 'agentready_keep_data' ); ?>
+			<label>
+				<input type="checkbox" name="agentready_keep_data" value="yes" <?php checked( 'yes', get_option( 'agentready_keep_data' ) ); ?> />
+				<?php esc_html_e( 'Keep data when the plugin is deleted', 'agentready' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'agentready' ); ?></p>
+			<p><button type="submit" class="button"><?php esc_html_e( 'Save', 'agentready' ); ?></button></p>
+		</form>
+	</div>
 </div>
