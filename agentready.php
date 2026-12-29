@@ -4,7 +4,7 @@
  * Tested up to: 7.1.4
  * Plugin URI:  https://github.com/Open-WP-Club/agentready-wp
  * Description: Scan your WordPress site for AI agent readiness and generate missing files (llms.txt, MCP Server Card, Agent Skills, and more).
- * Version:     1.0.1
+ * Version:     1.1.0
  * Author:      Open WP Club
  * License:     GPL-2.0-or-later
  * Text Domain: agentready
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AGENTREADY_VERSION', '1.0.1' );
+define( 'AGENTREADY_VERSION', '1.1.0' );
 define( 'AGENTREADY_FILE', __FILE__ );
 define( 'AGENTREADY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AGENTREADY_URL', plugin_dir_url( __FILE__ ) );
