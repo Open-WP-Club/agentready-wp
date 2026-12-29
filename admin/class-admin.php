@@ -10,6 +10,7 @@ class AgentReady_Admin {
 		add_action( 'admin_post_agentready_save_endpoint', [ __CLASS__, 'handle_save_endpoint' ] );
 		add_action( 'admin_post_agentready_delete_endpoint', [ __CLASS__, 'handle_delete_endpoint' ] );
 		add_action( 'admin_post_agentready_save_robots_additions', [ __CLASS__, 'handle_save_robots' ] );
+		add_action( 'admin_post_agentready_save_keep_data', [ __CLASS__, 'handle_save_keep_data' ] );
 	}
 
 	public static function register_menus(): void {
@@ -125,6 +126,14 @@ class AgentReady_Admin {
 		];
 		$page = $page_map[ $id ] ?? 'agentready';
 		wp_safe_redirect( admin_url( 'admin.php?page=' . $page . '&deleted=1' ) );
+		exit;
+	}
+
+	public static function handle_save_keep_data(): void {
+		check_admin_referer( 'agentready_keep_data' );
+		if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Unauthorized' );
+		update_option( 'agentready_keep_data', isset( $_POST['agentready_keep_data'] ) ? 'yes' : 'no', false );
+		wp_safe_redirect( admin_url( 'admin.php?page=agentready&saved=1' ) );
 		exit;
 	}
 
