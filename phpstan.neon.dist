@@ -1,0 +1,9 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+
+parameters:
+	paths:
+		- agentready.php
+		- uninstall.php
+		- includes
+		- admin

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="agentready">
+	<description>Coding standard for agentready: the shared Open WP Club rules.</description>
+
+	<file>agentready.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>admin</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="agentready"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="agentready"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

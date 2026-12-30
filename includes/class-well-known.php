@@ -1,5 +1,7 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Serves /.well-known/ endpoints via WordPress rewrite rules.
@@ -9,19 +11,19 @@ class AgentReady_Well_Known {
 
 	const ENDPOINTS = [
 		'agentready_mcp_server_card' => [
-			'path'    => '.well-known/mcp/server-card.json',
-			'option'  => 'agentready_mcp_server_card',
-			'ct'      => 'application/json',
+			'path'   => '.well-known/mcp/server-card.json',
+			'option' => 'agentready_mcp_server_card',
+			'ct'     => 'application/json',
 		],
-		'agentready_agent_skills' => [
-			'path'    => '.well-known/agent-skills/index.json',
-			'option'  => 'agentready_agent_skills',
-			'ct'      => 'application/json',
+		'agentready_agent_skills'    => [
+			'path'   => '.well-known/agent-skills/index.json',
+			'option' => 'agentready_agent_skills',
+			'ct'     => 'application/json',
 		],
-		'agentready_a2a_card' => [
-			'path'    => '.well-known/agent.json',
-			'option'  => 'agentready_a2a_card',
-			'ct'      => 'application/json',
+		'agentready_a2a_card'        => [
+			'path'   => '.well-known/agent.json',
+			'option' => 'agentready_a2a_card',
+			'ct'     => 'application/json',
 		],
 	];
 
@@ -75,15 +77,18 @@ class AgentReady_Well_Known {
 		$site_url  = home_url();
 		$site_name = get_bloginfo( 'name' );
 		return [
-			'schema'     => 'https://modelcontextprotocol.io/schema/server-card/v1',
-			'serverInfo' => [
+			'schema'       => 'https://modelcontextprotocol.io/schema/server-card/v1',
+			'serverInfo'   => [
 				'name'    => $site_name,
 				'version' => '1.0.0',
 			],
-			'description' => get_bloginfo( 'description' ),
-			'url'         => $site_url,
-			'transport'   => [
-				[ 'type' => 'http', 'url' => $site_url . '/mcp' ],
+			'description'  => get_bloginfo( 'description' ),
+			'url'          => $site_url,
+			'transport'    => [
+				[
+					'type' => 'http',
+					'url'  => $site_url . '/mcp',
+				],
 			],
 			'capabilities' => [
 				'tools'     => true,
@@ -96,9 +101,9 @@ class AgentReady_Well_Known {
 	public static function generate_agent_skills(): array {
 		$site_name = get_bloginfo( 'name' );
 		return [
-			'$schema'  => 'https://agentskills.io/schema/v0.2.0/index.json',
-			'name'     => $site_name,
-			'skills'   => [],
+			'$schema' => 'https://agentskills.io/schema/v0.2.0/index.json',
+			'name'    => $site_name,
+			'skills'  => [],
 		];
 	}
 
@@ -106,11 +111,11 @@ class AgentReady_Well_Known {
 		$site_url  = home_url();
 		$site_name = get_bloginfo( 'name' );
 		return [
-			'name'           => $site_name,
-			'description'    => get_bloginfo( 'description' ),
-			'url'            => $site_url,
-			'version'        => '1.0.0',
-			'capabilities'   => [
+			'name'               => $site_name,
+			'description'        => get_bloginfo( 'description' ),
+			'url'                => $site_url,
+			'version'            => '1.0.0',
+			'capabilities'       => [
 				'streaming'         => false,
 				'pushNotifications' => false,
 			],

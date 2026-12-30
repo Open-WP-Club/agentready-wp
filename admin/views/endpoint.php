@@ -1,4 +1,5 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) {
+	exit;} ?>
 <div class="wrap ar-wrap">
 	<h1 class="ar-page-title"><?php echo esc_html( $endpoint_label ); ?></h1>
 	<p class="ar-page-desc">

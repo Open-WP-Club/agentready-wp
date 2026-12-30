@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="admin/class-admin.php" sniff="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed" signature="f99c500be2c76296f31885580ef0f16aff9ea3e4"/>
+<violation file="admin/class-admin.php" sniff="Universal.NamingConventions.NoReservedKeywordParameterNames.publicFound" signature="f99c500be2c76296f31885580ef0f16aff9ea3e4"/>
+<violation file="admin/class-admin.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="841b9326c0dc5d664fe4db2ad1042c2155c4bf94"/>
+<violation file="admin/class-admin.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="625735130005163bfee2c4f496494787a8fa70a7"/>
+<violation file="admin/class-admin.php" sniff="WordPress.Security.ValidatedSanitizedInput.InputNotSanitized" signature="a3851d22405336edd700b1674a9eafe59d96cf7e"/>
+<violation file="admin/class-admin.php" sniff="WordPress.Security.ValidatedSanitizedInput.InputNotSanitized" signature="b704790d6dea969997f271965777c42eaedc122b"/>
+<violation file="admin/class-admin.php" sniff="WordPress.WP.AlternativeFunctions.json_encode_json_encode" signature="9b255270354141ac719673ba78158ae21444fbf0"/>
+<violation file="admin/views/dashboard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="0545067150e790187343bc8f57831d3d70127935"/>
+<violation file="admin/views/dashboard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="35e8dbe14e671940e4df56fd334ae59d1aa79557"/>
+<violation file="admin/views/dashboard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="85a851fe6113bf61543d17680e88bd3f6192a576"/>
+<violation file="admin/views/dashboard.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="ade421a8a562308a592afda9ffde1074740187e5"/>
+<violation file="admin/views/dashboard.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="f2481833218008320f03fcbfbb952d8857b7a756"/>
+<violation file="admin/views/endpoint.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="b0457c4996841445afaea5cbe89c9dbfed5d8aa1"/>
+<violation file="admin/views/endpoint.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="0924aa4bedea56429133ececd97451f0f139aff0"/>
+<violation file="admin/views/endpoint.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="b0457c4996841445afaea5cbe89c9dbfed5d8aa1"/>
+<violation file="admin/views/endpoint.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="f7759d71ebc539c4bff441e5cefe5337254004dc"/>
+<violation file="admin/views/robots.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="087e2195444ef376d777f6c98042f300071d9c18"/>
+<violation file="includes/class-scanner.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="841b9326c0dc5d664fe4db2ad1042c2155c4bf94"/>
+<violation file="includes/class-scanner.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="4a576021c266490e857a20ae60c2ef6d4901eb67"/>
+<violation file="includes/class-scanner.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="a787e1acf9421005eb2b81e75808956a142ec0a0"/>
+<violation file="includes/class-scanner.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="d988a52709dc0f0059d6f160f860034ff21f2d3c"/>
+<violation file="includes/class-well-known.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="841b9326c0dc5d664fe4db2ad1042c2155c4bf94"/>
+</phpcs-baseline>
+

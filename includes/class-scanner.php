@@ -1,5 +1,7 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 class AgentReady_Scanner {
 
@@ -8,9 +10,20 @@ class AgentReady_Scanner {
 
 	// Known AI crawler user-agents to look for in robots.txt
 	const AI_BOTS = [
-		'GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai',
-		'PerplexityBot', 'Googlebot-Extended', 'Google-Extended', 'Applebot-Extended',
-		'CCBot', 'Omgilibot', 'YouBot', 'Bytespider', 'cohere-ai',
+		'GPTBot',
+		'ChatGPT-User',
+		'ClaudeBot',
+		'Claude-Web',
+		'anthropic-ai',
+		'PerplexityBot',
+		'Googlebot-Extended',
+		'Google-Extended',
+		'Applebot-Extended',
+		'CCBot',
+		'Omgilibot',
+		'YouBot',
+		'Bytespider',
+		'cohere-ai',
 	];
 
 	public static function run( bool $force = false ): array {
@@ -21,25 +34,28 @@ class AgentReady_Scanner {
 			}
 		}
 
-		$base = trailingslashit( home_url() );
+		$base    = trailingslashit( home_url() );
 		$results = [
 			'scanned_at' => time(),
 			'categories' => [],
 		];
 
-		$results['categories']['discoverability']      = self::check_discoverability( $base );
-		$results['categories']['content']              = self::check_content( $base );
-		$results['categories']['bot_access']           = self::check_bot_access( $base );
-		$results['categories']['protocol_discovery']   = self::check_protocol_discovery( $base );
-		$results['categories']['seo_basics']           = self::check_seo_basics( $base );
-		$results['categories']['commerce']             = self::check_commerce( $base );
+		$results['categories']['discoverability']    = self::check_discoverability( $base );
+		$results['categories']['content']            = self::check_content( $base );
+		$results['categories']['bot_access']         = self::check_bot_access( $base );
+		$results['categories']['protocol_discovery'] = self::check_protocol_discovery( $base );
+		$results['categories']['seo_basics']         = self::check_seo_basics( $base );
+		$results['categories']['commerce']           = self::check_commerce( $base );
 
 		// Compute overall score
-		$total = 0; $passed = 0;
+		$total  = 0;
+		$passed = 0;
 		foreach ( $results['categories'] as $cat ) {
 			foreach ( $cat['checks'] as $check ) {
-				if ( $check['weight'] === 0 ) continue;
-				$total  += $check['weight'];
+				if ( $check['weight'] === 0 ) {
+					continue;
+				}
+				$total += $check['weight'];
 				if ( $check['status'] === 'pass' ) {
 					$passed += $check['weight'];
 				}
@@ -68,7 +84,13 @@ class AgentReady_Scanner {
 
 	private static function check_robots_txt( string $base ): array {
 		$url      = $base . 'robots.txt';
-		$response = wp_remote_get( $url, [ 'timeout' => 8, 'sslverify' => false ] );
+		$response = wp_remote_get(
+			$url,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
 		$found    = ! is_wp_error( $response ) && wp_remote_retrieve_response_code( $response ) === 200;
 		return [
 			'id'          => 'robots_txt',
@@ -88,7 +110,13 @@ class AgentReady_Scanner {
 		$paths = [ 'sitemap.xml', 'sitemap_index.xml', 'wp-sitemap.xml' ];
 		$found = false;
 		foreach ( $paths as $path ) {
-			$r = wp_remote_head( $base . $path, [ 'timeout' => 8, 'sslverify' => false ] );
+			$r = wp_remote_head(
+				$base . $path,
+				[
+					'timeout'   => 8,
+					'sslverify' => false,
+				]
+			);
 			if ( ! is_wp_error( $r ) && wp_remote_retrieve_response_code( $r ) === 200 ) {
 				$found = true;
 				break;
@@ -96,33 +124,51 @@ class AgentReady_Scanner {
 		}
 		// Also check robots.txt for Sitemap: directive
 		if ( ! $found ) {
-			$r = wp_remote_get( $base . 'robots.txt', [ 'timeout' => 8, 'sslverify' => false ] );
+			$r = wp_remote_get(
+				$base . 'robots.txt',
+				[
+					'timeout'   => 8,
+					'sslverify' => false,
+				]
+			);
 			if ( ! is_wp_error( $r ) && stripos( wp_remote_retrieve_body( $r ), 'Sitemap:' ) !== false ) {
 				$found = true;
 			}
 		}
 		return [
-			'id'          => 'sitemap',
-			'label'       => 'Sitemap',
-			'status'      => $found ? 'pass' : 'fail',
-			'weight'      => 5,
-			'description' => $found
+			'id'           => 'sitemap',
+			'label'        => 'Sitemap',
+			'status'       => $found ? 'pass' : 'fail',
+			'weight'       => 5,
+			'description'  => $found
 				? 'Sitemap found and linked.'
 				: 'No sitemap.xml found.',
-			'fix'         => $found ? null : 'Enable the WordPress core sitemap (Settings → Reading → uncheck "Discourage search engines") or install Yoast SEO / Rank Math.',
-			'fix_type'    => 'info',
-			'plugin_links'=> [
-				[ 'name' => 'Yoast SEO', 'slug' => 'wordpress-seo' ],
-				[ 'name' => 'Rank Math', 'slug' => 'seo-by-rank-math' ],
+			'fix'          => $found ? null : 'Enable the WordPress core sitemap (Settings → Reading → uncheck "Discourage search engines") or install Yoast SEO / Rank Math.',
+			'fix_type'     => 'info',
+			'plugin_links' => [
+				[
+					'name' => 'Yoast SEO',
+					'slug' => 'wordpress-seo',
+				],
+				[
+					'name' => 'Rank Math',
+					'slug' => 'seo-by-rank-math',
+				],
 			],
 		];
 	}
 
 	private static function check_llms_txt( string $base ): array {
-		$url      = $base . 'llms.txt';
-		$response = wp_remote_get( $url, [ 'timeout' => 8, 'sslverify' => false ] );
-		$found    = ! is_wp_error( $response ) && wp_remote_retrieve_response_code( $response ) === 200;
-		$body     = $found ? wp_remote_retrieve_body( $response ) : '';
+		$url         = $base . 'llms.txt';
+		$response    = wp_remote_get(
+			$url,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
+		$found       = ! is_wp_error( $response ) && wp_remote_retrieve_response_code( $response ) === 200;
+		$body        = $found ? wp_remote_retrieve_body( $response ) : '';
 		$has_content = strlen( trim( $body ) ) > 50;
 
 		if ( $found && $has_content ) {
@@ -152,7 +198,13 @@ class AgentReady_Scanner {
 	}
 
 	private static function check_link_headers( string $base ): array {
-		$r       = wp_remote_head( $base, [ 'timeout' => 8, 'sslverify' => false ] );
+		$r       = wp_remote_head(
+			$base,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
 		$headers = is_wp_error( $r ) ? [] : wp_remote_retrieve_headers( $r );
 		$found   = ! empty( $headers['link'] );
 		return [
@@ -181,11 +233,14 @@ class AgentReady_Scanner {
 	}
 
 	private static function check_markdown_negotiation( string $base ): array {
-		$r = wp_remote_get( $base, [
-			'timeout'   => 8,
-			'sslverify' => false,
-			'headers'   => [ 'Accept' => 'text/markdown' ],
-		] );
+		$r     = wp_remote_get(
+			$base,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+				'headers'   => [ 'Accept' => 'text/markdown' ],
+			]
+		);
 		$ct    = is_wp_error( $r ) ? '' : wp_remote_retrieve_header( $r, 'content-type' );
 		$found = stripos( $ct, 'text/markdown' ) !== false;
 		return [
@@ -215,7 +270,13 @@ class AgentReady_Scanner {
 	}
 
 	private static function check_ai_bot_rules( string $base ): array {
-		$r    = wp_remote_get( $base . 'robots.txt', [ 'timeout' => 8, 'sslverify' => false ] );
+		$r    = wp_remote_get(
+			$base . 'robots.txt',
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
 		$body = is_wp_error( $r ) ? '' : strtolower( wp_remote_retrieve_body( $r ) );
 
 		$found_bots = [];
@@ -243,8 +304,14 @@ class AgentReady_Scanner {
 	}
 
 	private static function check_content_signals( string $base ): array {
-		$r    = wp_remote_get( $base . 'robots.txt', [ 'timeout' => 8, 'sslverify' => false ] );
-		$body = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
+		$r     = wp_remote_get(
+			$base . 'robots.txt',
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
+		$body  = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
 		$found = stripos( $body, 'Content-Signal:' ) !== false || stripos( $body, 'X-Robots-Tag:' ) !== false;
 		return [
 			'id'          => 'content_signals',
@@ -267,31 +334,37 @@ class AgentReady_Scanner {
 		return [
 			'label'  => 'Protocol Discovery',
 			'checks' => [
-				self::check_well_known( $base, 'mcp_server_card',  '/.well-known/mcp/server-card.json', 'MCP Server Card',         15, 'internal', admin_url( 'admin.php?page=agentready-mcp' ) ),
-				self::check_well_known( $base, 'agent_skills',     '/.well-known/agent-skills/index.json', 'Agent Skills',         10, 'internal', admin_url( 'admin.php?page=agentready-skills' ) ),
-				self::check_well_known( $base, 'a2a_agent_card',   '/.well-known/agent.json', 'A2A Agent Card',                   8,  'internal', admin_url( 'admin.php?page=agentready-a2a' ) ),
-				self::check_well_known( $base, 'oauth_discovery',  '/.well-known/openid-configuration', 'OAuth / OIDC Discovery', 5,  'info', null ),
-				self::check_well_known( $base, 'oauth_resource',   '/.well-known/oauth-protected-resource', 'OAuth Protected Resource', 4, 'info', null ),
-				self::check_well_known( $base, 'auth_md',          '/auth.md', 'Auth.md',                                         3,  'info', null ),
-				self::check_well_known( $base, 'api_catalog',      '/.well-known/api-catalog', 'API Catalog',                     4,  'info', null ),
+				self::check_well_known( $base, 'mcp_server_card', '/.well-known/mcp/server-card.json', 'MCP Server Card', 15, 'internal', admin_url( 'admin.php?page=agentready-mcp' ) ),
+				self::check_well_known( $base, 'agent_skills', '/.well-known/agent-skills/index.json', 'Agent Skills', 10, 'internal', admin_url( 'admin.php?page=agentready-skills' ) ),
+				self::check_well_known( $base, 'a2a_agent_card', '/.well-known/agent.json', 'A2A Agent Card', 8, 'internal', admin_url( 'admin.php?page=agentready-a2a' ) ),
+				self::check_well_known( $base, 'oauth_discovery', '/.well-known/openid-configuration', 'OAuth / OIDC Discovery', 5, 'info', null ),
+				self::check_well_known( $base, 'oauth_resource', '/.well-known/oauth-protected-resource', 'OAuth Protected Resource', 4, 'info', null ),
+				self::check_well_known( $base, 'auth_md', '/auth.md', 'Auth.md', 3, 'info', null ),
+				self::check_well_known( $base, 'api_catalog', '/.well-known/api-catalog', 'API Catalog', 4, 'info', null ),
 			],
 		];
 	}
 
 	private static function check_well_known( string $base, string $id, string $path, string $label, int $weight, string $fix_type, ?string $fix_url ): array {
-		$url = rtrim( $base, '/' ) . $path;
-		$r   = wp_remote_get( $url, [ 'timeout' => 8, 'sslverify' => false ] );
+		$url   = rtrim( $base, '/' ) . $path;
+		$r     = wp_remote_get(
+			$url,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
 		$code  = is_wp_error( $r ) ? 0 : wp_remote_retrieve_response_code( $r );
 		$found = $code >= 200 && $code < 300;
 
 		$fix_messages = [
-			'mcp_server_card'  => 'Generate your MCP Server Card in Agent Ready → MCP Server Card.',
-			'agent_skills'     => 'Generate your Agent Skills index in Agent Ready → Agent Skills.',
-			'a2a_agent_card'   => 'Generate your A2A Agent Card in Agent Ready → A2A Agent Card.',
-			'oauth_discovery'  => 'If your site has protected APIs, publish /.well-known/openid-configuration with issuer, authorization_endpoint, token_endpoint, and jwks_uri.',
-			'oauth_resource'   => 'Publish /.well-known/oauth-protected-resource with your resource identifier and authorization_servers list.',
-			'auth_md'          => 'Create /auth.md with agent registration instructions for your site.',
-			'api_catalog'      => 'Create /.well-known/api-catalog as application/linkset+json describing your APIs.',
+			'mcp_server_card' => 'Generate your MCP Server Card in Agent Ready → MCP Server Card.',
+			'agent_skills'    => 'Generate your Agent Skills index in Agent Ready → Agent Skills.',
+			'a2a_agent_card'  => 'Generate your A2A Agent Card in Agent Ready → A2A Agent Card.',
+			'oauth_discovery' => 'If your site has protected APIs, publish /.well-known/openid-configuration with issuer, authorization_endpoint, token_endpoint, and jwks_uri.',
+			'oauth_resource'  => 'Publish /.well-known/oauth-protected-resource with your resource identifier and authorization_servers list.',
+			'auth_md'         => 'Create /auth.md with agent registration instructions for your site.',
+			'api_catalog'     => 'Create /.well-known/api-catalog as application/linkset+json describing your APIs.',
 		];
 
 		return [
@@ -322,46 +395,76 @@ class AgentReady_Scanner {
 	}
 
 	private static function check_open_graph( string $base ): array {
-		$r    = wp_remote_get( $base, [ 'timeout' => 8, 'sslverify' => false ] );
-		$body = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
+		$r     = wp_remote_get(
+			$base,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
+		$body  = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
 		$found = stripos( $body, 'property="og:' ) !== false || stripos( $body, "property='og:" ) !== false;
 		return [
-			'id'          => 'open_graph',
-			'label'       => 'Open Graph / Twitter Cards',
-			'status'      => $found ? 'pass' : 'fail',
-			'weight'      => 6,
-			'description' => $found
+			'id'           => 'open_graph',
+			'label'        => 'Open Graph / Twitter Cards',
+			'status'       => $found ? 'pass' : 'fail',
+			'weight'       => 6,
+			'description'  => $found
 				? 'Open Graph meta tags found on homepage.'
 				: 'No Open Graph meta tags found.',
-			'fix'         => $found ? null : 'Install an SEO plugin that outputs Open Graph tags.',
-			'fix_type'    => 'plugin',
-			'plugin_links'=> [
-				[ 'name' => 'Yoast SEO', 'slug' => 'wordpress-seo' ],
-				[ 'name' => 'Rank Math', 'slug' => 'seo-by-rank-math' ],
-				[ 'name' => 'All in One SEO', 'slug' => 'all-in-one-seo-pack' ],
+			'fix'          => $found ? null : 'Install an SEO plugin that outputs Open Graph tags.',
+			'fix_type'     => 'plugin',
+			'plugin_links' => [
+				[
+					'name' => 'Yoast SEO',
+					'slug' => 'wordpress-seo',
+				],
+				[
+					'name' => 'Rank Math',
+					'slug' => 'seo-by-rank-math',
+				],
+				[
+					'name' => 'All in One SEO',
+					'slug' => 'all-in-one-seo-pack',
+				],
 			],
 		];
 	}
 
 	private static function check_schema_org( string $base ): array {
-		$r    = wp_remote_get( $base, [ 'timeout' => 8, 'sslverify' => false ] );
-		$body = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
+		$r     = wp_remote_get(
+			$base,
+			[
+				'timeout'   => 8,
+				'sslverify' => false,
+			]
+		);
+		$body  = is_wp_error( $r ) ? '' : wp_remote_retrieve_body( $r );
 		$found = stripos( $body, 'application/ld+json' ) !== false
 			|| stripos( $body, 'schema.org' ) !== false;
 		return [
-			'id'          => 'schema_org',
-			'label'       => 'Schema.org / JSON-LD',
-			'status'      => $found ? 'pass' : 'fail',
-			'weight'      => 8,
-			'description' => $found
+			'id'           => 'schema_org',
+			'label'        => 'Schema.org / JSON-LD',
+			'status'       => $found ? 'pass' : 'fail',
+			'weight'       => 8,
+			'description'  => $found
 				? 'Schema.org structured data (JSON-LD) found on homepage.'
 				: 'No Schema.org / JSON-LD structured data found.',
-			'fix'         => $found ? null : 'Install an SEO plugin that outputs JSON-LD structured data.',
-			'fix_type'    => 'plugin',
-			'plugin_links'=> [
-				[ 'name' => 'Yoast SEO', 'slug' => 'wordpress-seo' ],
-				[ 'name' => 'Rank Math', 'slug' => 'seo-by-rank-math' ],
-				[ 'name' => 'Schema Pro', 'slug' => 'schema-and-structured-data-for-wp' ],
+			'fix'          => $found ? null : 'Install an SEO plugin that outputs JSON-LD structured data.',
+			'fix_type'     => 'plugin',
+			'plugin_links' => [
+				[
+					'name' => 'Yoast SEO',
+					'slug' => 'wordpress-seo',
+				],
+				[
+					'name' => 'Rank Math',
+					'slug' => 'seo-by-rank-math',
+				],
+				[
+					'name' => 'Schema Pro',
+					'slug' => 'schema-and-structured-data-for-wp',
+				],
 			],
 		];
 	}
@@ -371,10 +474,31 @@ class AgentReady_Scanner {
 	// -------------------------------------------------------------------------
 	private static function check_commerce( string $base ): array {
 		$paths = [
-			[ 'id' => 'x402', 'label' => 'x402 Payment',         'path' => '/', 'header_check' => '402', 'weight' => 2 ],
-			[ 'id' => 'mpp',  'label' => 'MPP (Micropayments)',   'path' => '/openapi.json',              'weight' => 2 ],
-			[ 'id' => 'ucp',  'label' => 'UCP',                   'path' => '/.well-known/ucp',           'weight' => 2 ],
-			[ 'id' => 'acp',  'label' => 'ACP',                   'path' => '/.well-known/acp.json',      'weight' => 2 ],
+			[
+				'id'           => 'x402',
+				'label'        => 'x402 Payment',
+				'path'         => '/',
+				'header_check' => '402',
+				'weight'       => 2,
+			],
+			[
+				'id'     => 'mpp',
+				'label'  => 'MPP (Micropayments)',
+				'path'   => '/openapi.json',
+				'weight' => 2,
+			],
+			[
+				'id'     => 'ucp',
+				'label'  => 'UCP',
+				'path'   => '/.well-known/ucp',
+				'weight' => 2,
+			],
+			[
+				'id'     => 'acp',
+				'label'  => 'ACP',
+				'path'   => '/.well-known/acp.json',
+				'weight' => 2,
+			],
 		];
 
 		$fix_messages = [
@@ -387,7 +511,13 @@ class AgentReady_Scanner {
 		$checks = [];
 		foreach ( $paths as $item ) {
 			$url   = rtrim( $base, '/' ) . $item['path'];
-			$r     = wp_remote_get( $url, [ 'timeout' => 6, 'sslverify' => false ] );
+			$r     = wp_remote_get(
+				$url,
+				[
+					'timeout'   => 6,
+					'sslverify' => false,
+				]
+			);
 			$code  = is_wp_error( $r ) ? 0 : wp_remote_retrieve_response_code( $r );
 			$found = $code >= 200 && $code < 300;
 
