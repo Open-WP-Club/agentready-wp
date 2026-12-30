@@ -39,11 +39,14 @@ function agentready_deactivate() {
 	flush_rewrite_rules();
 }
 
-add_action( 'plugins_loaded', function () {
-	AgentReady_Well_Known::init();
-	// robots.txt is a front-end request: the filter must not wait for is_admin().
-	add_filter( 'robots_txt', [ 'AgentReady_Admin', 'filter_robots_txt' ], 20, 2 );
-	if ( is_admin() ) {
-		AgentReady_Admin::init();
+add_action(
+	'plugins_loaded',
+	function () {
+		AgentReady_Well_Known::init();
+		// robots.txt is a front-end request: the filter must not wait for is_admin().
+		add_filter( 'robots_txt', [ 'AgentReady_Admin', 'filter_robots_txt' ], 20, 2 );
+		if ( is_admin() ) {
+			AgentReady_Admin::init();
+		}
 	}
-} );
+);
