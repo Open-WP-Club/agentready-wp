@@ -7,7 +7,7 @@
 		Add AI bot rules and Content-Signal directives here.
 	</p>
 
-	<?php if ( isset( $_GET['saved'] ) ) : ?>
+	<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag from this plugin's own redirect. ?>
 		<div class="notice notice-success is-dismissible"><p>robots.txt additions saved.</p></div>
 	<?php endif; ?>
 

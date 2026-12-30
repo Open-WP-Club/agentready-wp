@@ -92,7 +92,7 @@ class AgentReady_Admin {
 			],
 		];
 
-		$current_page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+		$current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the screen to render.
 		$ep           = $page_map[ $current_page ] ?? null;
 		if ( ! $ep ) {
 			wp_die( 'Unknown page.' ); }
@@ -132,7 +132,9 @@ class AgentReady_Admin {
 			wp_die( 'Unauthorized' );
 		}
 		$id       = sanitize_key( $_POST['endpoint_id'] ?? '' );
-		$json     = wp_unslash( $_POST['endpoint_json'] ?? '' );
+		// Stored as the JSON document it is: save_endpoint() rejects anything
+		// json_decode() cannot parse, and it is served as application/json.
+		$json     = wp_unslash( $_POST['endpoint_json'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$ok       = AgentReady_Well_Known::save_endpoint( $id, $json );
 		$page_map = [
 			'agentready_mcp_server_card' => 'agentready-mcp',
@@ -176,8 +178,8 @@ class AgentReady_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Unauthorized' );
 		}
-		$additions = wp_unslash( $_POST['robots_additions'] ?? '' );
-		update_option( 'agentready_robots_additions', sanitize_textarea_field( $additions ), false );
+		$additions = sanitize_textarea_field( wp_unslash( $_POST['robots_additions'] ?? '' ) );
+		update_option( 'agentready_robots_additions', $additions, false );
 		delete_transient( AgentReady_Scanner::CACHE_KEY );
 		wp_safe_redirect( admin_url( 'admin.php?page=agentready-robots&saved=1' ) );
 		exit;

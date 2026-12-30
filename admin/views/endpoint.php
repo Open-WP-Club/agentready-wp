@@ -9,13 +9,13 @@
 		<?php endif; ?>
 	</p>
 
-	<?php if ( isset( $_GET['saved'] ) ) : ?>
+	<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag from this plugin's own redirect. ?>
 		<div class="notice notice-success is-dismissible"><p><?php echo esc_html( $endpoint_label ); ?> saved and published.</p></div>
 	<?php endif; ?>
-	<?php if ( isset( $_GET['deleted'] ) ) : ?>
+	<?php if ( isset( $_GET['deleted'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag from this plugin's own redirect. ?>
 		<div class="notice notice-info is-dismissible"><p><?php echo esc_html( $endpoint_label ); ?> deleted. The URL now returns 404.</p></div>
 	<?php endif; ?>
-	<?php if ( isset( $_GET['error'] ) && $_GET['error'] === 'invalid_json' ) : ?>
+	<?php if ( isset( $_GET['error'] ) && 'invalid_json' === $_GET['error'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag from this plugin's own redirect. ?>
 		<div class="notice notice-error is-dismissible"><p>Invalid JSON — please fix the syntax and try again.</p></div>
 	<?php endif; ?>
 

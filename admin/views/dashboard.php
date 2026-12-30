@@ -3,7 +3,7 @@
 <div class="wrap ar-wrap">
 	<h1 class="ar-page-title">Agent Ready</h1>
 
-	<?php if ( isset( $_GET['scanned'] ) ) : ?>
+	<?php if ( isset( $_GET['scanned'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice flag from this plugin's own redirect. ?>
 		<div class="notice notice-success is-dismissible"><p>Scan complete.</p></div>
 	<?php endif; ?>
 
